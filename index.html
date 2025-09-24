@@ -1,0 +1,314 @@
+import React, { useState } from 'react';
+
+// Konfigurasi Tailwind inline (untuk menghindari konflik class custom seperti bg-background)
+// Ini bisa dipindah ke tailwind.config.js jika diinginkan
+const tailwindConfig = {
+  theme: {
+    extend: {
+      colors: {
+        background: 'hsl(0 0% 100%)',
+        foreground: 'hsl(222.2 84% 4.9%)',
+        primary: {
+          DEFAULT: 'hsl(222.2 47.4% 11.2%)',
+          foreground: 'hsl(210 40% 98%)',
+        },
+        secondary: {
+          DEFAULT: 'hsl(210 40% 96%)',
+          foreground: 'hsl(222.2 47.4% 11.2%)',
+        },
+        accent: {
+          DEFAULT: 'hsl(210 40% 96%)',
+          foreground: 'hsl(222.2 47.4% 11.2%)',
+        },
+        muted: {
+          DEFAULT: 'hsl(210 40% 96%)',
+          foreground: 'hsl(215.4 16.3% 46.9%)',
+        },
+        card: {
+          DEFAULT: 'hsl(0 0% 100%)',
+          foreground: 'hsl(222.2 84% 4.9%)',
+        },
+      },
+    },
+  },
+};
+
+// Komponen utama
+const AstronomyWebsite: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<'home' | 'solar-system' | 'gallery' | 'facts'>('home');
+
+  // Handler untuk tab change (dengan type safety untuk menghindari readonly issues)
+  const handleTabChange = (tab: 'home' | 'solar-system' | 'gallery' | 'facts') => {
+    setActiveTab(tab);
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground font-sans">
+      {/* Header */}
+      <header className="bg-primary text-primary-foreground py-6 px-4 shadow-lg">
+        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center">
+          <h1 className="text-3xl font-bold mb-4 md:mb-0">Explorasi Astronomi</h1>
+          <nav className="flex flex-wrap gap-4 justify-center">
+            <button
+              key="home-tab"
+              onClick={() => handleTabChange('home')}
+              className={`px-4 py-2 rounded-lg transition-colors ${
+                activeTab === 'home' ? 'bg-secondary text-secondary-foreground' : 'hover:bg-accent'
+              }`}
+            >
+              Beranda
+            </button>
+            <button
+              key="solar-tab"
+              onClick={() => handleTabChange('solar-system')}
+              className={`px-4 py-2 rounded-lg transition-colors ${
+                activeTab === 'solar-system' ? 'bg-secondary text-secondary-foreground' : 'hover:bg-accent'
+              }`}
+            >
+              Tata Surya
+            </button>
+            <button
+              key="gallery-tab"
+              onClick={() => handleTabChange('gallery')}
+              className={`px-4 py-2 rounded-lg transition-colors ${
+                activeTab === 'gallery' ? 'bg-secondary text-secondary-foreground' : 'hover:bg-accent'
+              }`}
+            >
+              Galeri
+            </button>
+            <button
+              key="facts-tab"
+              onClick={() => handleTabChange('facts')}
+              className={`px-4 py-2 rounded-lg transition-colors ${
+                activeTab === 'facts' ? 'bg-secondary text-secondary-foreground' : 'hover:bg-accent'
+              }`}
+            >
+              Fakta Menarik
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-8">
+        {/* Home Tab */}
+        {activeTab === 'home' && (
+          <div className="space-y-8" key="home-content">
+            <section className="text-center">
+              <h2 className="text-4xl font-bold text-primary mb-6">Selamat Datang di Dunia Astronomi</h2>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                Jelajahi keindahan dan misteri alam semesta melalui website edukasi astronomi ini. 
+                Temukan planet-planet dalam tata surya, galaksi yang jauh, dan fenomena kosmik menakjubkan.
+              </p>
+            </section>
+
+            <section className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop" 
+                  alt="Pemandangan langit malam yang indah dengan bintang-bintang dan galaksi Bima Sakti"
+                  className="w-full rounded-lg shadow-lg"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-4">
+                <h3 className="text-2xl font-semibold text-primary">Mengapa Mempelajari Astronomi?</h3>
+                <p className="text-muted-foreground">
+                  Astronomi membantu kita memahami tempat kita di alam semesta, mengungkap misteri 
+                  kosmik, dan menginspirasi generasi masa depan untuk menjelajahi luar angkasa.
+                </p>
+                <div className="bg-secondary p-4 rounded-lg">
+                  <h4 className="font-semibold text-lg mb-2">Fakta Cepat</h4>
+                  <p className="text-sm">Alam semesta yang teramati memiliki diameter sekitar 93 miliar tahun cahaya</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Solar System Tab */}
+        {activeTab === 'solar-system' && (
+          <div className="space-y-8" key="solar-content">
+            <h2 className="text-3xl font-bold text-primary text-center mb-8">Tata Surya Kita</h2>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Mercury */}
+              <div className="bg-card text-card-foreground p-4 rounded-lg shadow-md">
+                <img 
+                  src="https://images.unsplash.com/photo-1559856876-43f1c1a1d5e3?w=300&h=300&fit=crop" 
+                  alt="Planet Merkurius dengan permukaan berbatu dan berwarna abu-abu"
+                  className="w-full h-48 object-cover rounded-md mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xl font-semibold mb-2">Merkurius</h3>
+                <p className="text-sm text-muted-foreground">
+                  Planet terkecil dan terdekat dengan Matahari. Suhu permukaan dapat mencapai 430Â°C.
+                </p>
+              </div>
+
+              {/* Venus */}
+              <div className="bg-card text-card-foreground p-4 rounded-lg shadow-md">
+                <img 
+                  src="https://images.unsplash.com/photo-1533461947260-19f7f3e9d5e7?w=300&h=300&fit=crop" 
+                  alt="Planet Venus dengan awan tebal dan penampakan kekuningan"
+                  className="w-full h-48 object-cover rounded-md mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xl font-semibold mb-2">Venus</h3>
+                <p className="text-sm text-muted-foreground">
+                  Planet terpanas di tata surya dengan suhu permukaan sekitar 465Â°C.
+                </p>
+              </div>
+
+              {/* Earth */}
+              <div className="bg-card text-card-foreground p-4 rounded-lg shadow-md">
+                <img 
+                  src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=300&h=300&fit=crop" 
+                  alt="Planet Bumi dilihat dari angkasa dengan lautan biru dan awan putih"
+                  className="w-full h-48 object-cover rounded-md mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xl font-semibold mb-2">Bumi</h3>
+                <p className="text-sm text-muted-foreground">
+                  Planet kita yang memiliki air cair dan kehidupan. Satu-satunya planet yang diketahui mendukung kehidupan.
+                </p>
+              </div>
+
+              {/* Mars */}
+              <div className="bg-card text-card-foreground p-4 rounded-lg shadow-md">
+                <img 
+                  src="https://images.unsplash.com/photo-1569710163-4d7c7f3e9e2a?w=300&h=300&fit=crop" 
+                  alt="Planet Mars dengan permukaan kemerahan dan tutupan es di kutub"
+                  className="w-full h-48 object-cover rounded-md mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xl font-semibold mb-2">Mars</h3>
+                <p className="text-sm text-muted-foreground">
+                  Planet merah yang menjadi target eksplorasi manusia. Memiliki musim dan es di kutub.
+                </p>
+              </div>
+
+              {/* Jupiter */}
+              <div className="bg-card text-card-foreground p-4 rounded-lg shadow-md">
+                <img 
+                  src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=300&h=300&fit=crop" 
+                  alt="Planet Jupiter dengan pita-pita khas dan Bintik Merah Besar"
+                  className="w-full h-48 object-cover rounded-md mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xl font-semibold mb-2">Jupiter</h3>
+                <p className="text-sm text-muted-foreground">
+                  Planet terbesar di tata surya. Planet gas raksasa dengan badai besar yang berlangsung ratusan tahun.
+                </p>
+              </div>
+
+              {/* Saturn */}
+              <div className="bg-card text-card-foreground p-4 rounded-lg shadow-md">
+                <img 
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop" 
+                  alt="Planet Saturnus dengan sistem cincin yang indah"
+                  className="w-full h-48 object-cover rounded-md mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xl font-semibold mb-2">Saturnus</h3>
+                <p className="text-sm text-muted-foreground">
+                  Dikenal dengan cincinnya yang spektakuler. Planet gas dengan kepadatan sangat rendah.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Gallery Tab */}
+        {activeTab === 'gallery' && (
+          <div className="space-y-8" key="gallery-content">
+            <h2 className="text-3xl font-bold text-primary text-center mb-8">Galeri Astronomi</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-card rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&h=300&fit=crop" 
+                  alt="Gambar nebula berwarna-warni dari Teleskop Hubble dengan awan gas yang spektakuler"
+                  className="w-full h-64 object-cover"
+                  loading="lazy"
+                />
+                <div className="p-4">
+                  <h3 className="font-semibold text-lg mb-2">Nebula Orion</h3>
+                  <p className="text-sm text-muted-foreground">Tempat pembentukan bintang yang berjarak 1,344 tahun cahaya</p>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop" 
+                  alt="Gerhana matahari total dengan korona matahari terlihat mengelilingi siluet bulan"
+                  className="w-full h-64 object-cover"
+                  loading="lazy"
+                />
+                <div className="p-4">
+                  <h3 className="font-semibold text-lg mb-2">Gerhana Matahari Total</h3>
+                  <p className="text-sm text-muted-foreground">Fenomena ketika bulan menutupi matahari sepenuhnya</p>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop" 
+                  alt="Stasiun Luar Angkasa Internasional mengorbit Bumi dengan panel surya yang terbentang"
+                  className="w-full h-64 object-cover"
+                  loading="lazy"
+                />
+                <div className="p-4">
+                  <h3 className="font-semibold text-lg mb-2">Stasiun Luar Angkasa Internasional</h3>
+                  <p className="text-sm text-muted-foreground">Laboratorium penelitian di orbit Bumi pada ketinggian 400 km</p>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=300&fit=crop" 
+                  alt="Galaksi Andromeda dengan lengan spiral dan inti yang terang, galaksi terdekat dengan Bima Sakti"
+                  className="w-full h-64 object-cover"
+                  loading="lazy"
+                />
+                <div className="p-4">
+                  <h3 className="font-semibold text-lg mb-2">Galaksi Andromeda</h3>
+                  <p className="text-sm text-muted-foreground">Galaksi spiral terdekat dengan Bima Sakti, berjarak 2.5 juta tahun cahaya</p>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=400&h=300&fit=crop" 
+                  alt="Aurora Borealis dengan cahaya hijau dan ungu menari-nari di langit malam"
+                  className="w-full h-64 object-cover"
+                  loading="lazy"
+                />
+                <div className="p-4">
+                  <h3 className="font-semibold text-lg mb-2">Aurora Borealis</h3>
+                  <p className="text-sm text-muted-foreground">Cahaya alami di langit yang terjadi karena interaksi partikel matahari dengan atmosfer Bumi</p>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="https://images.unsplash.com/photo-1541698444083-023c97d3f4b6?w=400&h=300&fit=crop" 
+                  alt="Visualisasi lubang hitam dengan disk akresi dan efek lensa gravitasi di sekitarnya"
+                  className="w-full h-64 object-cover"
+                  loading="lazy"
+                />
+                <div className="p-4">
+                  <h3 className="font-semibold text-lg mb-2">Lubang Hitam</h3>
+                  <p className="text-sm text-muted-foreground">Wilayah di ruang angkasa dengan gravitasi sangat kuat sehingga tidak ada yang bisa lolos</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Facts Tab */}
+        {activeTab === 'facts' && (
+          <div className="space-y-8" key="facts-content">
+            <h2 className="text-3xl font-bold text-primary text-center mb-8">Fakta Menarik Astronomi</h2>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-accent text-accent-foreground p-6 rounded-lg">
